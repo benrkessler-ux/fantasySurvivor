@@ -29,6 +29,9 @@ button{transition:transform .12s ease}button:active{transform:scale(.95)}
 </style>
 </head>
 <body>
+<script src="js/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/td.js"></script>
 <div id="app"></div>
 <template id="tpl">
 <div data-theme="{{theme}}" style="width: 100%; min-height: max(2100px, 100vh); background: var(--bg); color: var(--tx); font-family: Inter, system-ui, sans-serif; box-sizing: border-box">
@@ -43,7 +46,7 @@ button{transition:transform .12s ease}button:active{transform:scale(.95)}
 <path d="M36 66 h28 l-4 12 h-20z" fill="#E6B83A"></path></svg><span style="font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; line-height: 1">TRIBAL DRAFT</span></a>
 <nav aria-label="Main" style="order: 3; flex: 1 1 100%; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 2px; font-size: 14px; font-weight: 600; white-space: nowrap"><a href="home" style="padding: 12px 14px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px; color: var(--mu)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--acc)"></span>Home</a><a href="survival-picks" style="padding: 12px 14px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px; color: var(--mu)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #FF6A2B"></span>This Week</a><a href="results" style="padding: 12px 14px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px; background: var(--card2); color: var(--tx)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--acc)"></span>Results</a><a href="groups" style="padding: 12px 14px; border-radius: 8px; text-decoration: none; display: flex; align-items: center; gap: 8px; color: var(--mu)"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: var(--acc)"></span>Group</a></nav>
 <div style="display: flex; align-items: center; gap: 10px"><button type="button" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--bd); background: var(--card); color: var(--tx); display: flex; align-items: center; justify-content: center; cursor: pointer"><sc-if value="{{isDark}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg></sc-if><sc-if value="{{isLight}}" hint-placeholder-val="{{false}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></sc-if></button>
-<a href="account" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--tx); font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #FF6A2B; color: #170C08; display: flex; align-items: center; justify-content: center; font-weight: 800">BK</span>Blindside Bandits</a></div>
+<a href="account" data-td-me data-td-keep style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--tx); font-size: 14px; font-weight: 700"><span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #FF6A2B; color: #170C08; display: flex; align-items: center; justify-content: center; font-weight: 800">BK</span>Blindside Bandits</a></div>
 </div></header>
 <section style="position: relative; overflow: hidden; background: var(--bg); min-height: clamp(300px, 60vw, 400px); display: flex; flex-direction: column">
 <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"><defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2A1A0E"></stop><stop offset="0.55" stop-color="#B0662A"></stop><stop offset="0.72" stop-color="#F3B15A"></stop></linearGradient>
@@ -79,7 +82,7 @@ button{transition:transform .12s ease}button:active{transform:scale(.95)}
 <div style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-if value="{{anyChanged}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{reset}}" style="min-height: 46px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--bd); background: transparent; color: var(--tx); font: 700 14px Inter, sans-serif; cursor: pointer">Reset to defaults</button></sc-if>
 <button type="button" onClick="{{toggle}}" style="min-height: 46px; padding: 0 18px; border-radius: 12px; border: none; background: var(--acc); color: var(--bg); font: 800 15px Inter, sans-serif; cursor: pointer">{{editLabel}}</button></div></div>
-<sc-if value="{{anyChanged}}" hint-placeholder-val="{{false}}"><div style="padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--gold); color: var(--tx); font-size: 15px"><strong style="color: var(--gold)">{{changeCount}} league change(s).</strong> Your rival must accept before they count. They'll show up in the rule-change log on Results.</div></sc-if>
+<sc-if value="{{anyChanged}}" hint-placeholder-val="{{false}}"><div style="padding: 12px 16px; border-radius: 12px; border: 1px dashed var(--gold); color: var(--tx); font-size: 15px"><strong style="color: var(--gold)">{{changeCount}} league change(s).</strong> {{sharedNote}}</div></sc-if>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 14px">
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
 <section style="background: var(--card); border: 1px solid var(--bd); border-radius: 18px; padding: 14px 14px 8px; display: flex; flex-direction: column">
@@ -119,9 +122,25 @@ button{transition:transform .12s ease}button:active{transform:scale(.95)}
 class Component extends DCLogic {
   constructor(p) { super(p); this.state = { edit: false, vals: {}, custom: [], draft: '', draftPts: 2, flash: null }; }
   componentDidMount() {
-    try { const s = JSON.parse(localStorage.getItem('td-scoring') || 'null'); if (s) this.setState({ vals: s.vals || {}, custom: s.custom || [] }); } catch (e) {}
+    const local = () => { try { const s = JSON.parse(localStorage.getItem('td-scoring') || 'null'); if (s) this.setState({ vals: s.vals || {}, custom: s.custom || [] }); } catch (e) {} };
+    if (typeof window !== 'undefined' && window.TD && window.TD.getScoring) {
+      window.TD.getScoring().then((s) => {
+        if (s && window.TD.inLeague()) { this._base = JSON.stringify({ vals: s.vals || {}, custom: s.custom || [] }); this.setState({ vals: s.vals || {}, custom: s.custom || [], shared: true }); }
+        else local();
+      });
+    } else local();
   }
-  _save(vals, custom) { try { localStorage.setItem('td-scoring', JSON.stringify({ vals, custom })); } catch (e) {} }
+  _save(vals, custom) { if (this.state.shared) return; try { localStorage.setItem('td-scoring', JSON.stringify({ vals, custom })); } catch (e) {} }
+  _summary() {
+    const CATS = [{"id": "survival", "name": "Survival", "color": "var(--orange)", "rows": [{"id": "surv_ep", "label": "Survives the episode", "def": 3}, {"id": "merge", "label": "Makes the merge", "def": 10}, {"id": "jury", "label": "Makes the jury", "def": 10}, {"id": "f3", "label": "Reaches the final 3", "def": 15}, {"id": "win", "label": "Wins Sole Survivor", "def": 40}]}, {"id": "chal", "name": "Challenges", "color": "#2FB7A6", "rows": [{"id": "t_imm", "label": "Tribe wins immunity", "def": 4}, {"id": "t_rew", "label": "Tribe wins reward", "def": 2}, {"id": "i_imm", "label": "Wins individual immunity", "def": 10}, {"id": "i_rew", "label": "Wins individual reward", "def": 5}, {"id": "sitout", "label": "Sits out a challenge", "def": -1}]}, {"id": "strat", "name": "Strategy", "color": "var(--gold)", "rows": [{"id": "find", "label": "Finds an idol or advantage", "def": 5}, {"id": "play", "label": "Plays an idol correctly", "def": 10}, {"id": "pocket", "label": "Out with an idol in pocket", "def": -10}, {"id": "majority", "label": "Votes with the majority", "def": 2}, {"id": "blind", "label": "Leads a blindside", "def": 5}]}, {"id": "tribal", "name": "Tribal Council", "color": "var(--purple)", "rows": [{"id": "vote", "label": "Each vote received", "def": -1}, {"id": "out", "label": "Voted out", "def": -5}, {"id": "fire", "label": "Wins fire-making", "def": 8}, {"id": "quit", "label": "Quits", "def": -20}, {"id": "medevac", "label": "Medevac", "def": 0}]}, {"id": "screen", "name": "Screen time", "color": "#E85A8A", "rows": [{"id": "conf", "label": "Each confessional", "def": 0.5}, {"id": "title", "label": "Says the episode title", "def": 3}, {"id": "cry", "label": "Cries on camera", "def": 1}, {"id": "food", "label": "Catches or cooks food", "def": 1}, {"id": "juryvote", "label": "Each jury vote at the finale", "def": 3}]}]; const st = this.state; const parts = []; let base = { vals: {}, custom: [] };
+    try { base = JSON.parse(this._base || '{"vals":{},"custom":[]}'); } catch (e) {}
+    const fmt = (x) => (x > 0 ? '+' : '') + x;
+    CATS.forEach((c) => c.rows.forEach((r) => { const a = base.vals[r.id] != null ? base.vals[r.id] : r.def; const b = st.vals[r.id] != null ? st.vals[r.id] : r.def; if (a !== b) parts.push(r.label + ' ' + fmt(a) + ' → ' + fmt(b)); }));
+    const had = (base.custom || []).map((r) => r.label + fmt(r.pts));
+    st.custom.forEach((r) => { if (!had.includes(r.label + fmt(r.pts))) parts.push('New rule: ' + r.label + ' ' + fmt(r.pts)); });
+    (base.custom || []).forEach((r) => { if (!st.custom.some((x) => x.label === r.label && x.pts === r.pts)) parts.push('Removed: ' + r.label); });
+    return parts.join('; ');
+  }
   _vals() {
     const CATS = [{"id": "survival", "name": "Survival", "color": "var(--orange)", "rows": [{"id": "surv_ep", "label": "Survives the episode", "def": 3}, {"id": "merge", "label": "Makes the merge", "def": 10}, {"id": "jury", "label": "Makes the jury", "def": 10}, {"id": "f3", "label": "Reaches the final 3", "def": 15}, {"id": "win", "label": "Wins Sole Survivor", "def": 40}]}, {"id": "chal", "name": "Challenges", "color": "#2FB7A6", "rows": [{"id": "t_imm", "label": "Tribe wins immunity", "def": 4}, {"id": "t_rew", "label": "Tribe wins reward", "def": 2}, {"id": "i_imm", "label": "Wins individual immunity", "def": 10}, {"id": "i_rew", "label": "Wins individual reward", "def": 5}, {"id": "sitout", "label": "Sits out a challenge", "def": -1}]}, {"id": "strat", "name": "Strategy", "color": "var(--gold)", "rows": [{"id": "find", "label": "Finds an idol or advantage", "def": 5}, {"id": "play", "label": "Plays an idol correctly", "def": 10}, {"id": "pocket", "label": "Out with an idol in pocket", "def": -10}, {"id": "majority", "label": "Votes with the majority", "def": 2}, {"id": "blind", "label": "Leads a blindside", "def": 5}]}, {"id": "tribal", "name": "Tribal Council", "color": "var(--purple)", "rows": [{"id": "vote", "label": "Each vote received", "def": -1}, {"id": "out", "label": "Voted out", "def": -5}, {"id": "fire", "label": "Wins fire-making", "def": 8}, {"id": "quit", "label": "Quits", "def": -20}, {"id": "medevac", "label": "Medevac", "def": 0}]}, {"id": "screen", "name": "Screen time", "color": "#E85A8A", "rows": [{"id": "conf", "label": "Each confessional", "def": 0.5}, {"id": "title", "label": "Says the episode title", "def": 3}, {"id": "cry", "label": "Cries on camera", "def": 1}, {"id": "food", "label": "Catches or cooks food", "def": 1}, {"id": "juryvote", "label": "Each jury vote at the finale", "def": 3}]}]; const st = this.state;
     const fmt = (x) => (x > 0 ? '+' : (x < 0 ? '\u2212' : '')) + Math.abs(x);
@@ -139,8 +158,17 @@ class Component extends DCLogic {
       remove: () => { const c = this.state.custom.filter((_, j) => j !== i); this._save(this.state.vals, c); this.setState({ custom: c }); } }));
     const add = () => { const l = (this.state.draft || '').trim(); if (!l) return; const c = [...this.state.custom, { label: l, pts: this.state.draftPts }]; this._save(this.state.vals, c); this.setState({ custom: c, draft: '', draftPts: 2 }); const el = typeof document !== 'undefined' && document.getElementById('newrule'); if (el) el.value = ''; };
     return { cats, custom, hasCustom: custom.length > 0, edit: st.edit, view: !st.edit, changed, anyChanged: changed + custom.length > 0, changeCount: changed + custom.length,
-      draftPts: fmt(st.draftPts), editLabel: st.edit ? 'Done editing' : 'Edit league scoring',
-      toggle: () => this.setState({ edit: !this.state.edit, flash: null }),
+      draftPts: fmt(st.draftPts), editLabel: st.edit ? (st.shared ? 'Done · send to rival' : 'Done editing') : 'Edit league scoring',
+      toggle: () => {
+        const leaving = this.state.edit;
+        this.setState({ edit: !this.state.edit, flash: null });
+        if (leaving && this.state.shared && window.TD) {
+          const changes = { vals: this.state.vals, custom: this.state.custom };
+          if (JSON.stringify(changes) === this._base) return;
+          window.TD.propose(changes, this._summary() || 'Scoring update').then((r) => { if (r && r.error) alert(r.error.message); });
+        }
+      },
+      sharedNote: st.shared ? 'Saved changes go to your rival to accept.' : 'Not in a group yet, so changes only save in this browser.',
       reset: () => { this._save({}, []); this.setState({ vals: {}, custom: [], flash: null }); },
       onDraft: (e) => this.setState({ draft: e.target.value }),
       dUp: () => this.setState({ draftPts: this.state.draftPts + 1 }), dDown: () => this.setState({ draftPts: this.state.draftPts - 1 }), add };

@@ -73,7 +73,7 @@
       const fresh = []; const frag = document.createElement('div');
       renderChildren(tpl.content, vals, frag, fresh);
       handlers = fresh;
-      if (root.childNodes.length && window.Idiomorph) window.Idiomorph.morph(root, frag.childNodes, { morphStyle: 'innerHTML' });
+      if (root.childNodes.length && window.Idiomorph) window.Idiomorph.morph(root, frag.childNodes, { morphStyle: 'innerHTML', callbacks: { beforeNodeMorphed: (o) => !(o.nodeType === 1 && o.hasAttribute('data-td-keep')) } });
       else { root.innerHTML = ''; while (frag.firstChild) root.appendChild(frag.firstChild); }
     };
     ['click', 'change', 'input'].forEach((type) => root.addEventListener(type, (e) => {
